@@ -9,12 +9,44 @@ Browser (Gradio) → original RAG chatbot
 Claude Desktop → MCP Server (TypeScript) → FastAPI (Python) → RAG chain
 
 ## Tech Stack
-- Python, LangChain, ChromaDB, OpenAI API
-- TypeScript, Anthropic MCP SDK
-- FastAPI, stdio transport
+- Python, LangChain, ChromaDB, OpenAI API, FastAPI
+- TypeScript, Anthropic MCP SDK, stdio transport
 
 ## How to run
-1. Start the Python API: python api.py
-2. Build the MCP server: cd mcp-server && npm run build
-3. Add to Claude Desktop config
-4. Ask Claude anything about Kaiserslautern University
+
+### 1. Start the Python RAG API
+```bash
+cd python
+pip install fastapi uvicorn langchain-openai langchain-chroma
+python api.py
+```
+Test it: http://localhost:8000/health
+
+### 2. Build and run the MCP server
+```bash
+cd mcp-server
+npm install
+npm run build
+```
+
+### 3. Connect to Claude Desktop
+Add this to your Claude Desktop config file:
+```json
+{
+  "mcpServers": {
+    "kaiserslautern-rag": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["path/to/mcp-server/dist/index.js"],
+      "env": {
+        "RAG_API_URL": "http://localhost:8000"
+      }
+    }
+  }
+}
+```
+
+### 4. Ask Claude anything
+- "Who is the AI professor?"
+- "When are the next Klausuren?"
+- "What are the Vorpraktikum requirements?"
