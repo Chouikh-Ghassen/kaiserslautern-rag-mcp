@@ -15,6 +15,11 @@ Claude Desktop → MCP Server (TypeScript) → FastAPI (Python) → RAG chain
 ## How to run
 
 ### 1. Start the Python RAG API
+Create .env file in the python folder and put your openAI API :
+OPENAI_API_KEY= (your API KEY)
+for more information about the RAG part you can check this link :
+https://github.com/Chouikh-Ghassen/RAG_Hochschule_Kaiserslautern_Chatbot
+
 ```bash
 cd python
 pip install fastapi uvicorn langchain-openai langchain-chroma
